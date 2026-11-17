@@ -1,0 +1,142 @@
+<resources>
+    <string name="title_activity_login">Entrar</string>
+
+    <!-- LoginActivity strings -->
+    <string name="prompt_code">ID do Participante</string>
+    <string name="prompt_email">E-mail</string>
+    <string name="prompt_password">Senha</string>
+    <string name="action_sign_in">Iniciar Estudo</string>
+    <string name="action_register">Registrar</string>
+    <string name="prompt_age_range">Faixa Etária</string>
+    <string name="prompt_gender">Gênero</string>
+    <string name="prompt_location">Localização</string>
+    <string name="prompt_income_level">Nível de Renda</string>
+    <string name="prompt_usage_level">Uso Autodeclarado</string>
+    <string name="error_invalid_email">Este endereço de e-mail é inválido</string>
+    <string name="error_invalid_password">Esta senha é inválida</string>
+    <string name="error_incorrect_password">Esta senha está incorreta</string>
+    <string name="error_field_required">Este campo é obrigatório</string>
+    <string name="error_loading_settings">Falha ao carregar as configurações do usuário. Tente fazer login novamente.</string>
+    <string name="login_prompt_title">Bem-vindo(a)!</string>
+    <string name="login_prompt_instructions">Insira as informações do estudo e seus dados demográficos para começar.</string>
+    <string name="login_prompt_privacy">Ao participar, você concorda com nossa Política de Privacidade.</string>
+    <string name="login_web_notice">Digite o ID de Participante que você recebeu após concluir a inscrição no site do estudo.</string>
+    <string name="toast_registration_failed">Falha no registro.</string>
+    <string name="toast_participant_not_found">ID de Participante não encontrado. Inscreva-se primeiro no site do estudo.</string>
+    <string name="toast_signing_in">Entrando…</string>
+
+    <!-- Language selector strings -->
+    <string name="language_select_title">Idioma / Language</string>
+    <string name="language_icon_description">Alterar idioma</string>
+
+    <!-- UsagePermissionActivity strings -->
+    <string name="up_prompt_title">Você está conectado!</string>
+    <string name="up_prompt_instructions">Antes de começarmos, precisamos que você nos conceda permissão
+        para coletar algumas estatísticas básicas de uso do telefone. Deslize pelas imagens abaixo para ver como fazer isso e,
+        em seguida, toque no botão \"Abrir Menu de Configurações\".</string>
+    <string name="up_button_usage">Abrir Menu de Configurações</string>
+    <string name="up_button_whatis">O que é esta permissão?</string>
+    <string name="up_whatis_title">O que são estatísticas de uso?</string>
+    <string name="up_whatis_text">Esta permissão nos permite coletar dados básicos e anônimos sobre
+        a forma como você usa seu telefone. No nosso caso, usamos esta permissão para monitorar qual aplicativo você
+        está usando em um determinado momento (por exemplo, \"E-mail\" ou \"Mapas\").</string>
+
+    <!-- CapturePermissionActivity strings -->
+    <string name="cp_prompt_title">Quase pronto para começar!</string>
+    <string name="cp_prompt_permission">Toque em \'Iniciar Captura de Tela\' para começar. Em seguida, solicitaremos mais algumas permissões.</string>
+    <string name="cp_button_start">Iniciar Captura de Tela</string>
+    <string name="cp_button_loading">Carregando…</string>
+    <string name="cp_toast_nostart">Não foi possível iniciar a captura de tela. Verifique se as permissões de gravação de tela estão ativadas.</string>
+    <string name="toast_notification_access_required">Ative o acesso às notificações para iniciar o screenomics</string>
+    <string name="toast_allow_location">Permita o Acesso à Localização</string>
+
+    <!-- AppRunningActivity strings -->
+    <string name="ar_prompt_title">Open Usage ativo.</string>
+    <string name="ar_prompt_description">O aplicativo está ativo em segundo plano. Você pode fechar esta janela com segurança.</string>
+    <string name="noti_title">Open Usage ativo.</string>
+    <string name="noti_text">O aplicativo está ativo em segundo plano.</string>
+    <string name="noti_auto_restart_suffix">(Reinício automático em %1$dh %2$dmin)</string>
+    <string name="dialog_confirmation">Confirmação</string>
+    <string name="dialog_turn_off_service_message">Deseja desativar o serviço do aplicativo?</string>
+    <string name="dialog_turn_off">Desativar</string>
+    <string name="dialog_yes">Sim</string>
+    <string name="dialog_no">Não</string>
+    <string name="dialog_whitelist_title">Adicionar Open Usage à Lista de Permissões</string>
+    <string name="dialog_whitelist_message">Para garantir que você receba atualizações e notificações importantes, adicione nosso aplicativo à sua lista de permissões. Isso nos ajudará a oferecer uma experiência melhor.\nDeseja adicionar o aplicativo Open Usage à lista de permissões agora?</string>
+    <string name="ar_history_mode_title">Modo de Histórico de Uso</string>
+    <string name="ar_history_mode_description">Toque no botão para capturar e enviar seu histórico recente de uso de aplicativos.</string>
+    <string name="ar_tracking_off">O monitoramento está desativado. Toque no botão para retomar a coleta de dados.</string>
+    <string name="ar_not_running_reopen">O aplicativo não está em execução. Para retomar a coleta de dados, reabra o aplicativo.</string>
+    <string name="ar_capture_paused_reopen">A captura de tela está pausada. Reabra o aplicativo para retomar.</string>
+    <string name="ar_capturing_title">Capturando Dados</string>
+    <string name="ar_capturing_description">Aguarde enquanto seu histórico é capturado e enviado…</string>
+    <string name="toast_capturing_history">Capturando histórico…</string>
+    <string name="toast_error">Erro: %1$s</string>
+
+    <!-- Logout / Utils strings -->
+    <string name="dialog_logout_message">Tem certeza?</string>
+    <string name="dialog_logout">Sair</string>
+    <string name="toast_please_wait">Aguarde…</string>
+    <string name="toast_logged_out">Logout realizado com sucesso</string>
+    <string name="toast_internet_required_logout">Ative a internet para sair.</string>
+
+    <!-- Permission flow strings -->
+    <string name="loading_settings">Carregando configurações. Aguarde…</string>
+    <string name="dialog_permissions_required">Permissão(ões) Necessária(s)</string>
+    <string name="open_settings">Abrir Configurações</string>
+    <string name="begin_tracking">Iniciar Monitoramento</string>
+    <string name="toast_allow_other_permissions_first">Primeiro permita todas as outras permissões para começar</string>
+    <string name="toast_screenshot_permission_required">A permissão de captura de tela é necessária para a captura de conteúdo visual</string>
+    <string name="permission_denied_open_settings">Toque em abrir configurações e permita %1$s.</string>
+    <string name="ok">OK</string>
+
+    <!-- CrashReportActivity strings -->
+    <string name="cr_prompt_title">O Open Usage travou!</string>
+    <string name="cr_prompt_description">Se você tiver acesso à internet, toque no botão abaixo para enviar um registro da falha. Essas informações nos ajudarão a diagnosticar o problema e garantir que ele não se repita.</string>
+    <string name="cr_button_upload">Enviar Registro de Falha</string>
+    <string name="cr_button_uploadlater">Enviar Depois</string>
+    <string name="cr_toast_complete">Registro enviado com sucesso. Obrigado.</string>
+    <string name="cr_toast_fail">Ocorreu um erro ao enviar o registro. Tente novamente mais tarde.</string>
+
+    <!-- CaptureUploadService strings -->
+    <string name="cus_toast_mediastop">A captura de tela do Open Usage parou inesperadamente. Reinicie o aplicativo.</string>
+
+    <!-- ImageUploader strings -->
+    <string name="iu_toast_loginfailure">O Open Usage foi desconectado da sua conta de usuário. Faça login novamente.</string>
+
+    <!-- Menu strings -->
+    <string name="menu_dumplog">Exportar Registro de Depuração</string>
+    <string name="menu_logout">Sair</string>
+    <string name="toast_dumplog_success">Registro exportado com sucesso; envio em andamento!</string>
+    <string name="toast_dumplog_fail">Falha ao exportar o registro. Tente novamente mais tarde.</string>
+    <string name="location_permission_header">Permissão de Acesso à Localização</string>
+    <string name="usage_permission_header">Acesso aos Dados de Uso</string>
+    <string name="usage_permission_description">O Open Usage precisa da sua permissão para acessar os dados de uso, a fim de registrar quais outros aplicativos você usa e com que frequência, para entender como as pessoas usam smartphones no dia a dia.\n\nEsta permissão é necessária para a participação no estudo Open Usage, com o seu consentimento explícito, e deve ser ativada manualmente. Ao tocar no botão “Permitir” abaixo, você concorda que este aplicativo colete seus dados de uso. Os dados são coletados apenas quando o aplicativo está em uso. Se você não concordar, toque em “Não Permitir” e descontinue o uso do aplicativo.\n\n𝐈𝐦𝐩𝐨𝐫𝐭𝐚𝐧𝐭𝐞: Os dados coletados serão usados exclusivamente para fins de pesquisa do estudo e não serão compartilhados com terceiros. O aplicativo não coleta nenhuma informação pessoal que identifique seu arquivo de dados, e os dados serão criptografados e armazenados em um servidor seguro, que não será acessível a ninguém fora do nosso projeto de pesquisa.\n</string>
+    <string name="accessibility_permission_header">Permissão do Serviço de Acessibilidade</string>
+    <string name="media_projection_permission_description">Solicitamos a Permissão de Projeção de Mídia para coletar as informações visíveis na sua tela ou reproduzidas no seu dispositivo durante a gravação ou transmissão, a fim de entender como as pessoas usam smartphones no dia a dia. Isso inclui informações como senhas, dados de pagamento, fotos, mensagens e áudios que você reproduz.\n\nEsta permissão é necessária para a participação no estudo Open Usage, com o seu consentimento explícito, e deve ser ativada manualmente. Ao tocar no botão “Permitir” abaixo, você concorda que este aplicativo colete esses dados. Os dados são coletados apenas quando o smartphone está em uso. Se você não concordar, toque em “Não Permitir” e descontinue o uso do aplicativo.\n\n𝐈𝐦𝐩𝐨𝐫𝐭𝐚𝐧𝐭𝐞: Os dados coletados serão usados exclusivamente para fins de pesquisa do estudo e não serão compartilhados com terceiros. O aplicativo não coleta nenhuma informação pessoal que identifique seu arquivo de dados, e os dados serão criptografados e armazenados em um servidor seguro, que não será acessível a ninguém fora do nosso projeto de pesquisa.\n</string>
+    <string name="media_projection_permission_header">Permissão de Projeção de Mídia</string>
+    <string name="physical_permission_header">Permissão de Acesso à Atividade Física</string>
+    <string name="physical_permission_description">Solicitamos a Permissão de Acesso à Atividade Física para coletar seus dados de contagem de passos, a fim de entender como as pessoas usam smartphones no dia a dia.\n\nPermitir que o Open Usage acesse sua atividade física? </string>
+    <string name="accessibility_permission_description">Solicitamos a Permissão de Acessibilidade para coletar seus dados de gestos de interação com o smartphone (ou seja, toques, deslizes e rolagens), a fim de entender como as pessoas usam smartphones no dia a dia.\n\nEsta permissão é necessária para a participação no estudo Open Usage, com o seu consentimento explícito, e deve ser ativada manualmente. Ao tocar no botão “Permitir” abaixo, você concorda que este aplicativo colete seus dados de gestos de interação. Os dados são coletados apenas quando o aplicativo está em uso. Se você não concordar, toque em “Não Permitir” e descontinue o uso do aplicativo.\n\n𝐈𝐦𝐩𝐨𝐫𝐭𝐚𝐧𝐭𝐞: Os dados coletados serão usados exclusivamente para fins de pesquisa do estudo e não serão compartilhados com terceiros. O aplicativo não coleta nenhuma informação pessoal que identifique seu arquivo de dados, e os dados serão criptografados e armazenados em um servidor seguro, que não será acessível a ninguém fora do nosso projeto de pesquisa.</string>
+    <string name="notification_permission_description">O Open Usage precisa da sua permissão para enviar notificações push, a fim de mantê-lo(a) atualizado(a) sobre os requisitos e procedimentos do estudo.\n\nPermitir que o Open Usage envie notificações para você? </string>
+    <string name="notification_permission_header">Permissão de Notificações Push</string>
+    <string name="do_not_allow_note">Esta permissão é necessária para a participação no estudo Open Usage.</string>
+    <string name="read_notification_permission_header">Permissão de Leitura de Notificações</string>
+    <string name="read_notification_permission_description">O Open Usage precisa da sua permissão para ler notificações, a fim de mantê-lo(a) atualizado(a) sobre os requisitos e procedimentos do estudo.\n\nPermitir que o Open Usage leia as notificações?</string>
+    <string name="location_access_permission_description">Solicitamos a Permissão de Acesso à Localização para coletar os dados de localização em tempo real do seu dispositivo, a fim de entender como as pessoas usam smartphones no dia a dia.\n\nEsta permissão é necessária para a participação no estudo Open Usage, com o seu consentimento explícito, e deve ser ativada manualmente. Ao tocar no botão “Permitir” abaixo, você concorda que este aplicativo colete seus dados de localização precisa. Os dados são coletados continuamente, mesmo quando o aplicativo não está em uso. Se você não concordar, toque em “Não Permitir” e descontinue o uso do aplicativo.\n\n𝐈𝐦𝐩𝐨𝐫𝐭𝐚𝐧𝐭𝐞: Os dados coletados serão usados exclusivamente para fins de pesquisa do estudo e não serão compartilhados com terceiros. O aplicativo não coleta nenhuma informação pessoal que identifique seu arquivo de dados, e os dados serão criptografados e armazenados em um servidor seguro, que não será acessível a ninguém fora do nosso projeto de pesquisa.\n</string>
+    <string name="accessibility_description">Serviço de acessibilidade usado pelo Open Usage. Para ativar, toque no botão no canto superior direito e, em seguida, pressione OK na próxima tela. Pressione o botão voltar duas vezes para retornar ao Open Usage.</string>
+    <string name="service_is_not_running">O aplicativo não está em execução.</string>
+    <string name="app_is_not_running_please_turn_on_the_above_button_to_start_the_app">A captura de tela está pausada. Pressione o botão acima para retomar.</string>
+
+    <!-- Permission screen buttons -->
+    <string name="allow">Permitir</string>
+    <string name="do_not_allow">Não Permitir</string>
+
+    <!-- Health Connect privacy policy -->
+    <string name="health_privacy_title">Privacidade dos Dados de Saúde</string>
+    <string name="health_privacy_text">Open Usage — Privacidade dos Dados de Saúde\n\nComo parte do estudo de pesquisa Open Usage, este aplicativo pode ler seus dados de contagem de passos do Android Health Connect.\n\nO que lemos:\n\u0020\u0020• Contagens de passos diárias e por hora.\n\nPor que lemos:\n\u0020\u0020• Para entender padrões de atividade física em conjunto com seus dados de uso do dispositivo, para fins de pesquisa.\n\nComo é usado:\n\u0020\u0020• Os dados de passos são associados ao seu ID de Participante do estudo e enviados com segurança ao banco de dados de pesquisa do estudo.\n\u0020\u0020• Eles nunca são vendidos nem usados para publicidade.\n\nSeu controle:\n\u0020\u0020• A leitura dos dados de passos é opcional. Você pode conceder ou revogar esta permissão a qualquer momento nas configurações do Health Connect, e o restante do estudo não é afetado.\n\nDúvidas? Entre em contato: support@openusage.app</string>
+
+    <string name="start">Iniciar</string>
+    <string name="allowed">Permitido</string>
+    <string name="open_setting">Abrir configurações</string>
+</resources>

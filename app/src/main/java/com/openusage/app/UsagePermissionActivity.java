@@ -73,7 +73,7 @@ public class UsagePermissionActivity extends AppCompatActivity implements ViewPa
                 AlertDialog.Builder builder = new AlertDialog.Builder(UsagePermissionActivity.this)
                     .setTitle(R.string.up_whatis_title)
                     .setMessage(R.string.up_whatis_text)
-                    .setPositiveButton("OK", null);
+                    .setPositiveButton(R.string.ok, null);
 
                 // create and show the alert dialog.
                 AlertDialog dialog = builder.create();

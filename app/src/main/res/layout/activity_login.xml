@@ -105,7 +105,7 @@
                 android:layout_marginStart="4dp"
                 android:layout_marginEnd="4dp"
                 android:layout_marginBottom="24dp"
-                android:text="Enter the Participant ID you received after completing enrollment on the study website."
+                android:text="@string/login_web_notice"
                 android:textSize="14sp"
                 android:textColor="#555555"
                 android:textAlignment="center" />
@@ -121,6 +121,19 @@
 
         </LinearLayout>
     </ScrollView>
+
+    <ImageView
+        android:id="@+id/login_language_button"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/language_icon_description"
+        android:padding="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_language" />
 
     <TextView
         android:id="@+id/login_text_privacy"

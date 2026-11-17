@@ -41,6 +41,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import com.openusage.app.Alarm.Pref;
+import com.openusage.app.AppUtils.LanguagePicker;
 import com.openusage.app.DatabaseHelper.LogInPreference;
 import com.openusage.app.FirebaseSettings.FirebaseManagerSingleton;
 import com.openusage.app.TextBasedEventData.EventDatabaseHelper;
@@ -111,6 +112,9 @@ public class LoginActivity extends AppCompatActivity {
         // Make the Privacy Policy link active.
         TextView priv = findViewById(R.id.login_text_privacy);
         priv.setMovementMethod(LinkMovementMethod.getInstance());
+
+        // Language selector (English / Português).
+        LanguagePicker.attach(this, findViewById(R.id.login_language_button));
 
         androidx.constraintlayout.widget.ConstraintLayout layout = findViewById(R.id.linearLayout);
 
@@ -265,7 +269,7 @@ public class LoginActivity extends AppCompatActivity {
                         } else {
                             // If sign in fails, display a message to the user.
                             Log.w(TAG, "createUserWithEmail:failure", task.getException());
-                            Toast.makeText(LoginActivity.this, "Registration failed.",
+                            Toast.makeText(LoginActivity.this, getString(R.string.toast_registration_failed),
                                     Toast.LENGTH_SHORT).show();
 
                             showProgress(false);
@@ -294,7 +298,7 @@ public class LoginActivity extends AppCompatActivity {
                         } else {
                             // If sign in fails, display a message to the user.
                             Log.w(TAG, "signInWithEmail:failure", task.getException());
-                            Toast.makeText(LoginActivity.this, "Participant ID not found. Please enroll on the study website first.",
+                            Toast.makeText(LoginActivity.this, getString(R.string.toast_participant_not_found),
                                     Toast.LENGTH_LONG).show();
                             showProgress(false);
                         }
@@ -462,7 +466,7 @@ public class LoginActivity extends AppCompatActivity {
     private void showProgress(final boolean show) {
 
         if (show) {
-            Toast.makeText(this, "Signing in...", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.toast_signing_in), Toast.LENGTH_SHORT).show();
         }
 
         // Disable controls during login.

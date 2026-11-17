@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usage_permission_header">Acesso aos Dados de Uso</string>
+    <string name="physical_permission_header">Permissão de Acesso à Atividade Física</string>
+    <string name="read_notification_permission_header">Permissão de Leitura de Notificações</string>
+    <string name="accessibility_permission_header">Permissão do Serviço de Acessibilidade</string>
+    <string name="notification_permission_header">Permissão de Leitura de Notificações</string>
+    <string name="allowed">Permitido</string>
+    <string name="do_not_allow_note">Esta permissão é necessária para a participação no estudo Open Usage.</string>
+    <string name="menu_zlogout">Sair</string>
+    <string name="noti_text">O aplicativo está em execução em segundo plano.</string>
+    <string name="noti_title">Open Usage Ativo</string>
+</resources>

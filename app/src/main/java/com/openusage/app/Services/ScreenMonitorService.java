@@ -242,13 +242,13 @@ public class ScreenMonitorService extends Service {
                 if (remainingTime > 0) {
                     long hours = TimeUnit.MILLISECONDS.toHours(remainingTime);
                     long minutes = TimeUnit.MILLISECONDS.toMinutes(remainingTime) % 60;
-                    statusText = text + " (Auto-restart in " + hours + "h " + minutes + "m)";
+                    statusText = text + " " + getString(R.string.noti_auto_restart_suffix, hours, minutes);
                 }
             }
 
             // Build the notification
             notification = new NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
-                    .setContentTitle("Screenomics")
+                    .setContentTitle(getString(R.string.noti_title))
                     .setContentText(statusText)
                     .setOngoing(true)
                     .setSmallIcon(R.drawable.logo_stanford)

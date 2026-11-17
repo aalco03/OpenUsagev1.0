@@ -181,7 +181,7 @@ public class PermissionParentActivity extends AppCompatActivity {
 
 
         ProgressDialog dialog = new ProgressDialog(PermissionParentActivity.this);
-        dialog.setMessage("Loading Settings. Please Wait....");
+        dialog.setMessage(getString(R.string.loading_settings));
         dialog.setCancelable(false);
         dialog.show();
 
