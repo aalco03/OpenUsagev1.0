@@ -10,20 +10,19 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * RiskTierRouter - decides, at capture time, how much scrutiny a fallback screenshot needs.
  *
- * <p>Rationale: fallback screenshots fire continuously on media apps (video/reels produce
- * near-zero accessibility text by design). OCRing every such frame is wasted cost on the
- * lowest-risk content. This router routes by risk tier instead of a blanket policy:
+ * <p>This router classifies a capture by risk tier instead of applying a blanket policy:
  *
  * <ul>
- *   <li><b>TIER_1_SUPPRESS</b> - banking/health/password-manager packages: never captured
- *       (also enforced at Gate 2). Listed for completeness.</li>
- *   <li><b>TIER_2_CAPTURE_DIRECT</b> - media/entertainment: skip OCR, persist immediately.
+ *   <li><b>TIER_1_SUPPRESS</b> - banking/health/password-manager packages, plus the gallery
+ *       block list: never captured (also enforced at Gate 2).</li>
+ *   <li><b>TIER_2_CAPTURE_DIRECT</b> - media/entertainment: persist immediately.
  *       Membership = {@link ApplicationInfo#category} in {VIDEO, AUDIO, GAME} (free local
  *       lookup, cached) OR remote {@code media_packages}. Demotes to Tier 3 if the trigger
  *       context carried any sensitive signal.</li>
- *   <li><b>TIER_3_OCR</b> - browsers, galleries, file managers, and all unknown packages:
- *       OCR before persist. Unknown =&gt; Tier 3, so miscategorization fails toward more
- *       scrutiny.</li>
+ *   <li><b>TIER_3_SCRUTINY</b> - browsers, file managers, and all unknown packages. Unknown =&gt;
+ *       Tier 3, so miscategorization fails toward more scrutiny. NOTE: on-device OCR
+ *       escalation was removed, so Tier 3 currently persists like Tier 2; the tier is
+ *       retained for routing/diagnostics.</li>
  * </ul>
  *
  * <p>Category lookups are cached per package to keep the per-capture cost at ~0.
@@ -33,7 +32,7 @@ public final class RiskTierRouter {
     public enum Tier {
         TIER_1_SUPPRESS,
         TIER_2_CAPTURE_DIRECT,
-        TIER_3_OCR
+        TIER_3_SCRUTINY
     }
 
     private final Context appContext;
@@ -57,7 +56,7 @@ public final class RiskTierRouter {
         PolicyRules rules = policy != null ? policy.getRules() : null;
 
         if (packageName == null || packageName.isEmpty()) {
-            return Tier.TIER_3_OCR; // unknown => most scrutiny
+            return Tier.TIER_3_SCRUTINY; // unknown => most scrutiny
         }
 
         // Tier 1: unconditional suppress list (banking/health + gallery block list).
@@ -68,7 +67,7 @@ public final class RiskTierRouter {
 
         // Demotion rule: any sensitive signal from the trigger context forces Tier 3.
         if (hadSensitiveSignal) {
-            return Tier.TIER_3_OCR;
+            return Tier.TIER_3_SCRUTINY;
         }
 
         // Tier 2: media/entertainment (remote list OR system category).
@@ -77,8 +76,9 @@ public final class RiskTierRouter {
             return Tier.TIER_2_CAPTURE_DIRECT;
         }
 
-        // Default: Tier 3 (browsers, galleries, unknown).
-        return Tier.TIER_3_OCR;
+        // Default: Tier 3 (browsers, file managers, unknown). Galleries never reach here;
+        // they are on the block list and route to Tier 1 above.
+        return Tier.TIER_3_SCRUTINY;
     }
 
     private boolean isMediaByCategory(String packageName) {

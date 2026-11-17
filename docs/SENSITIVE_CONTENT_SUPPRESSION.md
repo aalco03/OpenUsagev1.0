@@ -46,5 +46,6 @@ Remote policy configuration via Firestore. Bundled defaults. Keyword lists, pack
 
 ## 12. Limitations and Fail-Safe Behavior
 
-Disabled on-device OCR scaffolding. What happens when policy evaluation fails.
+No on-device machine learning. Screenshot classification is lexical and package-based only;
+the on-device OCR escalation path (ML Kit) was removed. What happens when policy evaluation fails.
 
