@@ -15,6 +15,7 @@ import java.util.Map;
 
 import com.openusage.app.FirebaseSettings.FirebaseManagerSingleton;
 import com.openusage.app.FirebaseSettings.UtilsForFirebaseSettings;
+import com.openusage.app.sharedresources.R;
 
 public class SessionDataUploaderToFireStore {
 
@@ -302,7 +303,7 @@ public class SessionDataUploaderToFireStore {
                 
                 // Generate Firebase Storage URL
                 String filename = cursor.getString(cursor.getColumnIndexOrThrow("filename"));
-                String storageUrl = "gs://gdp-b-participant-logs.firebasestorage.app/" + subjectId + "/" + filename;
+                String storageUrl = context.getString(R.string.cloud_storage_url) + "/" + subjectId + "/" + filename;
                 data.put("storage_url", storageUrl);
                 
                 data.put("capture_timestamp", cursor.getLong(cursor.getColumnIndexOrThrow("capture_timestamp")));
