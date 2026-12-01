@@ -40,8 +40,6 @@ import com.openusage.app.FirebaseSettings.UtilsForFirebaseSettings;
  * <pre>
  * {
  *   "policy_enabled": true,
- *   "ocr_escalation_enabled": false,
- *   "fallback_mode": "inline",
  *   "suppress_score": 1.0,
  *   "redact_score": 0.5,
  *   "keywords": { "financial": [...], "health": [...], "credentials": [...], "identity": [...] },
@@ -202,8 +200,6 @@ public final class PolicyConfigManager {
             else b.redactScore(PolicyDefaults.REDACT_SCORE);
 
             if (root.has("policy_enabled")) b.policyEnabled(root.get("policy_enabled").getAsBoolean());
-            if (root.has("ocr_escalation_enabled")) b.ocrEscalationEnabled(root.get("ocr_escalation_enabled").getAsBoolean());
-            if (root.has("fallback_mode")) b.fallbackMode(root.get("fallback_mode").getAsString());
 
             return b.build();
         } catch (Exception e) {

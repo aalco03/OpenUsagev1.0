@@ -8,6 +8,19 @@
     tools:context=".Activity.AppRunningActivity">
 
     <ImageView
+        android:id="@+id/ar_language_button"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/language_icon_description"
+        android:padding="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_language" />
+
+    <ImageView
         android:id="@+id/ar_logo"
         android:layout_width="0dp"
         android:layout_height="0dp"

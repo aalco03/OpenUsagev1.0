@@ -18,6 +18,7 @@ import com.openusage.app.Activity.CaptureUploadStarter;
 import com.openusage.app.Activity.LoginActivity;
 import com.openusage.app.TextBasedEventData.EventOperationManager;
 import com.openusage.app.TextBasedEventData.HashMapPool;
+import com.openusage.app.R;
 import com.openusage.app.Utils;
 
 import com.openusage.app.FirebaseSettings.SettingsManager;
@@ -65,7 +66,7 @@ public class BroadcastReceiverForAlarm extends BroadcastReceiver
 
                         NotificationManage manage = new NotificationManage(context);
                         manage.Create_Channel();
-                        manage.SendStartServiceNotification("Screen capture is paused. Please reopen the app to resume.", status);
+                        manage.SendStartServiceNotification(context.getString(R.string.ar_capture_paused_reopen), status);
 //                        alarm.SetAlarmFor7Am(context);
 //                        alarm.SetAlarmFor7Pm(context);
 //                        alarm.CancelAlarm(context, 0);
@@ -76,7 +77,7 @@ public class BroadcastReceiverForAlarm extends BroadcastReceiver
                 } else if (SettingsManager.val("screenshots-enabled") == 1 && !isMyServiceRunning(CaptureUploadService.class, context) && !isMyServiceRunning(ScreenMonitorService.class, context)) {
                     NotificationManage manage = new NotificationManage(context);
                     manage.Create_Channel();
-                    manage.SendStartServiceNotification("App is not running. To resume data collection, please reopen the app.", status);
+                    manage.SendStartServiceNotification(context.getString(R.string.ar_not_running_reopen), status);
 
                     Log.d("Alarm","Request code 0 in if");
                 } else {
@@ -94,7 +95,7 @@ public class BroadcastReceiverForAlarm extends BroadcastReceiver
 
                     NotificationManage manage = new NotificationManage(context);
                     manage.Create_Channel();
-                    manage.SendStartServiceNotification("Screen capture is paused. Please reopen the app to resume.", status);
+                    manage.SendStartServiceNotification(context.getString(R.string.ar_capture_paused_reopen), status);
                     alarm.SetAlarmFor7Am(context);
                     Log.d("Alarm","Request code 1 in if");
                     LogEvent(context);
@@ -103,7 +104,7 @@ public class BroadcastReceiverForAlarm extends BroadcastReceiver
 
                     NotificationManage manage = new NotificationManage(context);
                     manage.Create_Channel();
-                    manage.SendStartServiceNotification("App is not running. To resume data collection, please reopen the app.", status);
+                    manage.SendStartServiceNotification(context.getString(R.string.ar_not_running_reopen), status);
                     alarm.SetAlarmFor7Am(context);
                     Log.d("Alarm","Request code 1 in if");
                     LogEvent(context);
@@ -136,7 +137,7 @@ public class BroadcastReceiverForAlarm extends BroadcastReceiver
 
                     NotificationManage manage = new NotificationManage(context);
                     manage.Create_Channel();
-                    manage.SendStartServiceNotification("Screen capture is paused. Please reopen the app to resume.", status);
+                    manage.SendStartServiceNotification(context.getString(R.string.ar_capture_paused_reopen), status);
                     alarm.SetAlarmFor7Pm(context);
                     Log.d("Alarm","Request code 2 in if");
                     LogEvent(context);
@@ -145,7 +146,7 @@ public class BroadcastReceiverForAlarm extends BroadcastReceiver
 
                     NotificationManage manage = new NotificationManage(context);
                     manage.Create_Channel();
-                    manage.SendStartServiceNotification("App is not running. To resume data collection, please reopen the app.", status);
+                    manage.SendStartServiceNotification(context.getString(R.string.ar_not_running_reopen), status);
                     alarm.SetAlarmFor7Pm(context);
                     Log.d("Alarm","Request code 2 in if");
                     LogEvent(context);

@@ -74,7 +74,7 @@ public class NotificationManage {
 
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID);
-        builder.setContentTitle("Screenomics");
+        builder.setContentTitle(context.getString(R.string.noti_title));
         builder.setContentText(Message);
         builder.setAutoCancel(true);
         builder.setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE);

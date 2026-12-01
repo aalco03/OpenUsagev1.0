@@ -231,10 +231,10 @@ public class PermissionChecker {
 
         if (permissionDialog == null || !permissionDialog.isShowing()) {
             AlertDialog.Builder builder = new AlertDialog.Builder(Activity);
-            builder.setTitle("Permission(s) Required");
+            builder.setTitle(Activity.getString(R.string.dialog_permissions_required));
             builder.setMessage(description);
             builder.setCancelable(true);
-            builder.setPositiveButton("Open Settings", new DialogInterface.OnClickListener() {
+            builder.setPositiveButton(Activity.getString(R.string.open_settings), new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
                     openAppSettings();

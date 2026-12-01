@@ -166,7 +166,7 @@ public class PreviewFrag extends Fragment {
                         WhichScreenIsSelected = "NOPE";
                         beginCapture();
                     }else {
-                        Toast.makeText(requireContext(), "First allow all other permissions to start", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(requireContext(), getString(R.string.toast_allow_other_permissions_first), Toast.LENGTH_SHORT).show();
                     }
                 }
             }
@@ -208,7 +208,7 @@ public class PreviewFrag extends Fragment {
                 requireActivity().finish();
             } else {
                 // User denied MediaProjection permission
-                Toast.makeText(requireContext(), "Screenshot permission is required for visual content capture", Toast.LENGTH_LONG).show();
+                Toast.makeText(requireContext(), getString(R.string.toast_screenshot_permission_required), Toast.LENGTH_LONG).show();
             }
         }
     }
@@ -321,7 +321,7 @@ public class PreviewFrag extends Fragment {
     private void SetButtonTextToBeginTracking(){
         AllowCard.setAlpha(1.0f);
         AllowCard.setClickable(true);
-        AllowTxt.setText("Begin Tracking");
+        AllowTxt.setText(R.string.begin_tracking);
         DoNotAllowCard.setVisibility(View.GONE);
         
         // Update click listener to start tracking
@@ -349,7 +349,7 @@ public class PreviewFrag extends Fragment {
                     }
                     @Override public void onPermissionDenied(PermissionDeniedResponse response) {
 
-                        permissionChecker.ShowDialog(getString(R.string.do_not_allow_note) + " Click on opens settings and allow " + PermissionHeader.toLowerCase()+".",PermissionHeader,getString(R.string.open_setting),false);
+                        permissionChecker.ShowDialog(getString(R.string.do_not_allow_note) + " " + getString(R.string.permission_denied_open_settings, PermissionHeader.toLowerCase()),PermissionHeader,getString(R.string.open_setting),false);
 //                        Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
 //                        Uri uri = Uri.fromParts("package", requireContext().getPackageName(), null);
 //                        intent.setData(uri);

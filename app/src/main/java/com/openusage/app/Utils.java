@@ -134,10 +134,10 @@ public class Utils {
                 int waitTime = estimateLogoutWaitTime(activity);
 
                 AlertDialog.Builder builder = new AlertDialog.Builder(activity);
-                builder.setMessage("Are you sure ?");
-                builder.setTitle("Confirmation");
+                builder.setMessage(activity.getString(R.string.dialog_logout_message));
+                builder.setTitle(activity.getString(R.string.dialog_confirmation));
                 builder.setCancelable(false);
-                builder.setPositiveButton("Logout", (DialogInterface.OnClickListener) (dialog, which) -> {
+                builder.setPositiveButton(activity.getString(R.string.dialog_logout), (DialogInterface.OnClickListener) (dialog, which) -> {
 
                     if (NetworkUtils.isInternetAvailable(activity)){
                         LoginActivity.IsUserWantLoginOrRegister = false;
@@ -152,7 +152,7 @@ public class Utils {
 
                         SessionDataUploaderToFireStore.getInstance(activity).uploadUnsyncedSessions(true);
 
-                        Toast.makeText(activity, "Please Wait.....", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(activity, activity.getString(R.string.toast_please_wait), Toast.LENGTH_SHORT).show();
 
                         new Handler().postDelayed(new Runnable() {
                             @Override
@@ -163,7 +163,7 @@ public class Utils {
                                     public void run() {
                                         LoginActivity.userLogOut(activity,true);
                                         LoginActivity.IsUserWantLoginOrRegister = false;
-                                        Toast.makeText(activity, "Successfully Logged Out", Toast.LENGTH_SHORT).show();
+                                        Toast.makeText(activity, activity.getString(R.string.toast_logged_out), Toast.LENGTH_SHORT).show();
                                         LoginActivity.userLogOut(activity, true);
 
                                         activity.stopService(new Intent(activity, ScreenMonitorService.class));
@@ -180,13 +180,13 @@ public class Utils {
                         }, waitTime * 1000);
 
                     }else {
-                        Toast.makeText(activity, "Please turn on internet to log out.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(activity, activity.getString(R.string.toast_internet_required_logout), Toast.LENGTH_SHORT).show();
                     }
                     dialog.cancel();
 
                 });
 
-                builder.setNegativeButton("No", (DialogInterface.OnClickListener) (dialog, which) -> {
+                builder.setNegativeButton(activity.getString(R.string.dialog_no), (DialogInterface.OnClickListener) (dialog, which) -> {
 
                     dialog.cancel();
                 });

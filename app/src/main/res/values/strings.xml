@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Open Usage</string>
+    <string name="app_name" translatable="false">Open Usage</string>
     <string name="title_activity_login">Sign in</string>
 
     <!-- LoginActivity strings -->
@@ -21,6 +21,16 @@
     <string name="login_prompt_title">Welcome!</string>
     <string name="login_prompt_instructions">Please enter your study information and demographic details to begin.</string>
     <string name="login_prompt_privacy">By participating you agree to our Privacy Policy.</string>
+    <string name="login_web_notice">Enter the Participant ID you received after completing enrollment on the study website.</string>
+    <string name="toast_registration_failed">Registration failed.</string>
+    <string name="toast_participant_not_found">Participant ID not found. Please enroll on the study website first.</string>
+    <string name="toast_signing_in">Signing in…</string>
+
+    <!-- Language selector strings -->
+    <string name="language_select_title">Language / Idioma</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_portuguese" translatable="false">Português (Brasil)</string>
+    <string name="language_icon_description">Change language</string>
 
     <!-- UsagePermissionActivity strings -->
     <string name="up_prompt_title">You are logged in!</string>
@@ -40,12 +50,48 @@
     <string name="cp_button_start">Begin Screen Capture</string>
     <string name="cp_button_loading">Loading...</string>
     <string name="cp_toast_nostart">Unable to start screen capture. Please check that screen recording permissions are enabled.</string>
+    <string name="toast_notification_access_required">Please turn on notification access to start the screenomics</string>
+    <string name="toast_allow_location">Allow Location Permission</string>
 
     <!-- AppRunningActivity strings -->
     <string name="ar_prompt_title">Open Usage active.</string>
     <string name="ar_prompt_description">App is active in the background. You can safely close this window.</string>
     <string name="noti_title">Open Usage active.</string>
     <string name="noti_text">App is active in the background.</string>
+    <string name="noti_auto_restart_suffix">(Auto-restart in %1$dh %2$dm)</string>
+    <string name="dialog_confirmation">Confirmation</string>
+    <string name="dialog_turn_off_service_message">Do you want to turn off the application service?</string>
+    <string name="dialog_turn_off">Turn Off</string>
+    <string name="dialog_yes">Yes</string>
+    <string name="dialog_no">No</string>
+    <string name="dialog_whitelist_title">Whitelist Open Usage App</string>
+    <string name="dialog_whitelist_message">To ensure you receive important updates and notifications, please add our app to your whitelist. This will help us provide you with a better experience.\nWould you like to whitelist the Open Usage app now?</string>
+    <string name="ar_history_mode_title">Usage History Mode</string>
+    <string name="ar_history_mode_description">Tap the switch to capture and upload your recent app usage history.</string>
+    <string name="ar_tracking_off">Tracking is off. Toggle the switch to resume data collection.</string>
+    <string name="ar_not_running_reopen">App is not running. To resume data collection, please reopen the app.</string>
+    <string name="ar_capture_paused_reopen">Screen capture is paused. Please reopen the app to resume.</string>
+    <string name="ar_capturing_title">Capturing Data</string>
+    <string name="ar_capturing_description">Please wait while your history is being captured and uploaded…</string>
+    <string name="toast_capturing_history">Capturing history…</string>
+    <string name="toast_error">Error: %1$s</string>
+
+    <!-- Logout / Utils strings -->
+    <string name="dialog_logout_message">Are you sure?</string>
+    <string name="dialog_logout">Logout</string>
+    <string name="toast_please_wait">Please wait…</string>
+    <string name="toast_logged_out">Successfully Logged Out</string>
+    <string name="toast_internet_required_logout">Please turn on internet to log out.</string>
+
+    <!-- Permission flow strings -->
+    <string name="loading_settings">Loading Settings. Please Wait…</string>
+    <string name="dialog_permissions_required">Permission(s) Required</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="begin_tracking">Begin Tracking</string>
+    <string name="toast_allow_other_permissions_first">First allow all other permissions to start</string>
+    <string name="toast_screenshot_permission_required">Screenshot permission is required for visual content capture</string>
+    <string name="permission_denied_open_settings">Click on open settings and allow %1$s.</string>
+    <string name="ok">OK</string>
 
     <!-- CrashReportActivity strings -->
     <string name="cr_prompt_title">Open Usage crashed!</string>
@@ -63,7 +109,7 @@
 
     <!-- Menu strings -->
     <string name="menu_dumplog">Dump Debug Log</string>
-    <string name="open_by_notification">OPEN BY NOTIFICATION</string>
+    <string name="open_by_notification" translatable="false">OPEN BY NOTIFICATION</string>
     <string name="menu_logout">Log Out</string>
     <string name="toast_dumplog_success">Log successfully dumped; upload in progress!</string>
     <string name="toast_dumplog_fail">Log dump failed. Maybe try again later?</string>
@@ -83,12 +129,20 @@
     <string name="read_notification_permission_description">Open Usage needs your permission to read notifications to keep you up to date with the study requirements and procedures you follow.\n\nAllow Open Usage to read notifications?</string>
     <string name="location_access_permission_description">We request Location Access Permission to collect your real-time location data of your device to understand how people use smartphone in daily life.\n\nThe permission is required for Open Usage study participation with your explicit consent and must be activated manually. By tapping the "Allow" button below, you agree that this app collects your precise location data. The data is continuously collected when the app is not in use. If you do not agree, please tap "Deny" and discontinue use of the app.\n\n𝐈𝐦𝐩𝐨𝐫𝐭𝐚𝐧𝐭: The collected data will only be used for study research purposes and will not be shared with any third-parties. The app does not collect any personal information to identify your data file, and the data will be encrypted and stored on a secure server that will not be accessible to anyone outside of our research project.\n</string>
     <string name="accessibility_description">Accessibility service used by Open Usage. To enable, tap the toggle switch in the upper right corner then press OK on the next screen. Press the back button twice to return to Open Usage.</string>
-    <string name="accessibility_service_label" />
+    <string name="accessibility_service_label" translatable="false" />
     <string name="service_is_not_running">App is not running.</string>
     <string name="app_is_not_running_please_turn_on_the_above_button_to_start_the_app">Screen capture is paused. Press the button above to resume.</string>
 
+    <!-- Permission screen buttons -->
+    <string name="allow">Allow</string>
+    <string name="do_not_allow">Do Not Allow</string>
+
+    <!-- Health Connect privacy policy -->
+    <string name="health_privacy_title">Health Data Privacy</string>
+    <string name="health_privacy_text">Open Usage — Health Data Privacy\n\nAs part of the Open Usage research study, this app may read your step-count data from Android Health Connect.\n\nWhat we read:\n\u0020\u0020• Daily and hourly step counts.\n\nWhy we read it:\n\u0020\u0020• To understand physical-activity patterns alongside your device-usage data for research purposes.\n\nHow it is used:\n\u0020\u0020• Step data is associated with your study Participant ID and securely uploaded to the study\'s research database.\n\u0020\u0020• It is never sold or used for advertising.\n\nYour control:\n\u0020\u0020• Reading step data is optional. You can grant or revoke this permission at any time in Health Connect settings, and the rest of the study is unaffected.\n\nQuestions? Contact support@openusage.app</string>
+
     <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="hello_blank_fragment" translatable="false">Hello blank fragment</string>
     <string name="start">Start</string>
     <string name="allowed">Allowed</string>
     <string name="open_setting">Open setting</string>

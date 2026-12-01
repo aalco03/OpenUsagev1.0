@@ -35,8 +35,6 @@ public final class PolicyRules {
 
     // Behavior flags.
     public final boolean policyEnabled;
-    public final boolean ocrEscalationEnabled;
-    public final String fallbackMode; // "inline" | "quarantine"
 
     // Prebuilt keyword automaton (financial/health/credentials + domains).
     public final AhoCorasickMatcher matcher;
@@ -50,8 +48,6 @@ public final class PolicyRules {
         this.suppressScore = b.suppressScore;
         this.redactScore = b.redactScore;
         this.policyEnabled = b.policyEnabled;
-        this.ocrEscalationEnabled = b.ocrEscalationEnabled;
-        this.fallbackMode = b.fallbackMode;
 
         AhoCorasickMatcher m = new AhoCorasickMatcher();
         for (Map.Entry<String, Set<String>> e : b.keywords.entrySet()) {
@@ -81,8 +77,6 @@ public final class PolicyRules {
         private double suppressScore = 1.0;
         private double redactScore = 0.5;
         private boolean policyEnabled = true;
-        private boolean ocrEscalationEnabled = false;
-        private String fallbackMode = "inline";
 
         public Builder addKeywords(String category, List<String> kws) {
             if (kws == null) return this;
@@ -123,8 +117,6 @@ public final class PolicyRules {
         public Builder suppressScore(double v) { this.suppressScore = v; return this; }
         public Builder redactScore(double v) { this.redactScore = v; return this; }
         public Builder policyEnabled(boolean v) { this.policyEnabled = v; return this; }
-        public Builder ocrEscalationEnabled(boolean v) { this.ocrEscalationEnabled = v; return this; }
-        public Builder fallbackMode(String v) { if (v != null) this.fallbackMode = v; return this; }
 
         public PolicyRules build() { return new PolicyRules(this); }
     }

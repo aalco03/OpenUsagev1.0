@@ -53,6 +53,7 @@ import com.openusage.app.PermissionScreens.PermissionChecker;
 import com.openusage.app.PermissionScreens.PermissionParentActivity;
 import com.openusage.app.Services.CaptureUploadService;
 import com.openusage.app.R;
+import com.openusage.app.AppUtils.LanguagePicker;
 import com.openusage.app.FirebaseSettings.SettingsManager;
 import com.openusage.app.Services.ScreenMonitorService;
 import com.openusage.app.Utils;
@@ -90,6 +91,9 @@ public class AppRunningActivity extends AppCompatActivity {
         ServiceTurnOnOff = findViewById(R.id.ServiceTurnOnOff);
         arTitle = findViewById(R.id.ar_title);
         arDescription = findViewById(R.id.ar_description);
+
+        // Language selector (English / Português).
+        LanguagePicker.attach(this, findViewById(R.id.ar_language_button));
 
 
         SetStatusBarColor();
@@ -236,10 +240,10 @@ public class AppRunningActivity extends AppCompatActivity {
                     }else {
 
                         AlertDialog.Builder builder = new AlertDialog.Builder(AppRunningActivity.this);
-                        builder.setMessage("Do you want to turn off the application service?");
-                        builder.setTitle("Confirmation");
+                        builder.setMessage(getString(R.string.dialog_turn_off_service_message));
+                        builder.setTitle(getString(R.string.dialog_confirmation));
                         builder.setCancelable(false);
-                        builder.setPositiveButton("Turn Off", (DialogInterface.OnClickListener) (dialog, which) -> {
+                        builder.setPositiveButton(getString(R.string.dialog_turn_off), (DialogInterface.OnClickListener) (dialog, which) -> {
 
 //                            alarm2.SetAlarmFor30MinToAskUserAgainToStartService(AppRunningActivity.this);
                             stopService(serv_intent);
@@ -258,7 +262,7 @@ public class AppRunningActivity extends AppCompatActivity {
 
                         });
 
-                        builder.setNegativeButton("No", (DialogInterface.OnClickListener) (dialog, which) -> {
+                        builder.setNegativeButton(getString(R.string.dialog_no), (DialogInterface.OnClickListener) (dialog, which) -> {
                             DecideIsServiceRunningOrNot();
 
                             dialog.cancel();
@@ -373,11 +377,10 @@ public class AppRunningActivity extends AppCompatActivity {
             Log.i("AppRunningActivity","ignoring run");
 
             AlertDialog.Builder builder = new AlertDialog.Builder(AppRunningActivity.this);
-            builder.setMessage("To ensure you receive important updates and notifications, please add our app to your whitelist. This will help us provide you with a better experience.\n" +
-                    "Would you like to whitelist the Open Usage app now?");
-            builder.setTitle("Whitelist Open Usage App");
+            builder.setMessage(getString(R.string.dialog_whitelist_message));
+            builder.setTitle(getString(R.string.dialog_whitelist_title));
             builder.setCancelable(false);
-            builder.setPositiveButton("Yes", (DialogInterface.OnClickListener) (dialog, which) -> {
+            builder.setPositiveButton(getString(R.string.dialog_yes), (DialogInterface.OnClickListener) (dialog, which) -> {
 
                 try {
                     Intent intent = new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
@@ -397,7 +400,7 @@ public class AppRunningActivity extends AppCompatActivity {
 
             });
 
-            builder.setNegativeButton("No", (DialogInterface.OnClickListener) (dialog, which) -> {
+            builder.setNegativeButton(getString(R.string.dialog_no), (DialogInterface.OnClickListener) (dialog, which) -> {
 
                 dialog.cancel();
             });
@@ -504,8 +507,8 @@ public class AppRunningActivity extends AppCompatActivity {
         if ("PASSIVE".equalsIgnoreCase(decideStudyGroup)) {
             ServiceTurnOnOff.setChecked(false);
             IsUserClickedTurnOnOff = true;
-            arTitle.setText("Usage History Mode");
-            arDescription.setText("Tap the switch to capture and upload your recent app usage history.");
+            arTitle.setText(R.string.ar_history_mode_title);
+            arDescription.setText(R.string.ar_history_mode_description);
             return;
         }
 
@@ -514,7 +517,7 @@ public class AppRunningActivity extends AppCompatActivity {
             ServiceTurnOnOff.setChecked(false);
             IsUserClickedTurnOnOff = true;
             arTitle.setText(getText(R.string.service_is_not_running));
-            arDescription.setText("Tracking is off. Toggle the switch to resume data collection.");
+            arDescription.setText(R.string.ar_tracking_off);
         }
         else if (!screenshotsEnabled) {
             // Text-only mode: tracking is "on" if AccessibilityService is running
@@ -527,20 +530,20 @@ public class AppRunningActivity extends AppCompatActivity {
                 ServiceTurnOnOff.setChecked(false);
                 IsUserClickedTurnOnOff = true;
                 arTitle.setText(getText(R.string.service_is_not_running));
-                arDescription.setText("App is not running. To resume data collection, please reopen the app.");
+                arDescription.setText(R.string.ar_not_running_reopen);
             }
         }
         else if (!captureRunning && !monitorRunning){
             ServiceTurnOnOff.setChecked(false);
             IsUserClickedTurnOnOff = true;
             arTitle.setText(getText(R.string.service_is_not_running));
-            arDescription.setText("App is not running. To resume data collection, please reopen the app.");
+            arDescription.setText(R.string.ar_not_running_reopen);
         }
         else if (!captureRunning && monitorRunning) {
             ServiceTurnOnOff.setChecked(false);
             IsUserClickedTurnOnOff = true;
             arTitle.setText(getText(R.string.ar_prompt_title));
-            arDescription.setText("Screen capture is paused. Please reopen the app to resume.");
+            arDescription.setText(R.string.ar_capture_paused_reopen);
         }
         else if (captureRunning && monitorRunning){
             ServiceTurnOnOff.setChecked(true);
@@ -570,7 +573,7 @@ public class AppRunningActivity extends AppCompatActivity {
         IsUserClickedTurnOnOff = true;
 
         arTitle.setText(R.string.service_is_not_running);
-        arDescription.setText("Tracking is off. Toggle the switch to resume data collection.");
+        arDescription.setText(R.string.ar_tracking_off);
     }
 
     private void logTrackingToggleEvent(String action) {
@@ -604,9 +607,9 @@ public class AppRunningActivity extends AppCompatActivity {
         HistoricalUsageCapture.resetSnapshotFlag(AppRunningActivity.this);
 
         // Show status
-        Toast.makeText(AppRunningActivity.this, "Capturing history...", Toast.LENGTH_SHORT).show();
-        arTitle.setText("Capturing Data");
-        arDescription.setText("Please wait while your history is being captured and uploaded...");
+        Toast.makeText(AppRunningActivity.this, getString(R.string.toast_capturing_history), Toast.LENGTH_SHORT).show();
+        arTitle.setText(R.string.ar_capturing_title);
+        arDescription.setText(R.string.ar_capturing_description);
 
         // Decide whether we need to request Health Connect permission first (off main thread,
         // since the availability/permission checks block briefly).
@@ -673,7 +676,7 @@ public class AppRunningActivity extends AppCompatActivity {
         } catch (Exception e) {
             Log.e("AppRunningActivity", "PASSIVE group: Error during capture", e);
             runOnUiThread(() -> {
-                Toast.makeText(AppRunningActivity.this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                Toast.makeText(AppRunningActivity.this, getString(R.string.toast_error, e.getMessage()), Toast.LENGTH_LONG).show();
                 autoTogglePassiveOff();
             });
         }

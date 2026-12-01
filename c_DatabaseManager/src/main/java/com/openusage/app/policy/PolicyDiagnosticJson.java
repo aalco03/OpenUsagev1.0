@@ -177,7 +177,6 @@ public final class PolicyDiagnosticJson {
         num(sb, "suppress_threshold", rules != null ? rules.suppressScore : 0).append(',');
         num(sb, "redact_threshold", rules != null ? rules.redactScore : 0).append(',');
         num(sb, "proximity_window", SensitiveContentPolicy.contextProximityChars()).append(',');
-        bool(sb, "ocr_escalation_enabled", rules != null && rules.ocrEscalationEnabled).append(',');
         sb.append("\"weights\":{");
         num(sb, "strong", SensitiveContentPolicy.weightStructuralStrong()).append(',');
         num(sb, "weak", SensitiveContentPolicy.weightStructuralWeak()).append(',');
@@ -202,7 +201,6 @@ public final class PolicyDiagnosticJson {
         h = mix(h, r.suppressScore);
         h = mix(h, r.redactScore);
         h = mix(h, r.policyEnabled ? 1 : 0);
-        h = mix(h, r.ocrEscalationEnabled ? 1 : 0);
         for (String cat : sorted(r.keywords.keySet())) {
             h = mix(h, cat.hashCode());
             for (String kw : sorted(r.keywords.get(cat))) h = mix(h, kw.hashCode());

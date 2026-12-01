@@ -3,7 +3,7 @@
 
     <!-- App Name Configuration -->
     <string name="app_name">
-        Stanford Screenomics
+        Open Usage
     </string>
 
     <!-- Password Configuration -->
@@ -13,7 +13,7 @@
 
     <!-- Cloud Storage URL Configuration -->
     <string name="cloud_storage_url">
-        gs://gdp-b-participant-logs.firebasestorage.app
+        gs://open-usage-participant-data.firebasestorage.app
     </string>
 
     <!-- Consent Form Configuration -->

@@ -93,8 +93,6 @@ public final class PolicyDefaults {
                 .suppressScore(SUPPRESS_SCORE)
                 .redactScore(REDACT_SCORE)
                 .policyEnabled(true)
-                .ocrEscalationEnabled(false)
-                .fallbackMode("inline")
                 .build();
     }
 }

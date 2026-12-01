@@ -220,7 +220,7 @@ public class CapturePermissionActivity extends AppCompatActivity
         if (enabledNotificationListeners == null || !enabledNotificationListeners.contains(packageName)) {
             Intent intent = new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS");
             startActivity(intent);
-            Toast.makeText(this, "Please turn on notification access to start the screenomics", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.toast_notification_access_required), Toast.LENGTH_SHORT).show();
 
         }else if(accessEnabled == 0){
 
@@ -324,7 +324,7 @@ public class CapturePermissionActivity extends AppCompatActivity
                 Uri uri = Uri.fromParts("package", getPackageName(), null);
                 intent.setData(uri);
                 startActivity(intent);
-                Toast.makeText(this, "Allow Location Permission", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.toast_allow_location), Toast.LENGTH_SHORT).show();
 
             }
         }
